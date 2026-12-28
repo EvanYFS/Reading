@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <style>
 :root{--bg:#F2F4F6;--surface:#fff;--sunk:#E6EAEE;--ink:#1D2530;--muted:#5E6B7A;--line:#D5DBE2;--accent:#3F5BA9;--accent-ink:#fff;--on:#dfe5f4;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#12161C;--surface:#1A2029;--sunk:#232B36;--ink:#E5EAF0;--muted:#93A0B0;--line:#2C3644;--accent:#86A0E6;--accent-ink:#0E1420;--on:#28344e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161C;--surface:#1A2029;--sunk:#232B36;--ink:#C9D1DB;--muted:#8793A3;--line:#2C3644;--accent:#86A0E6;--accent-ink:#0E1420;--on:#28344e;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,sans-serif}
@@ -52,6 +52,7 @@ details .col{margin-top:8px}
 <header>
   <button id="back" aria-label="返回" hidden>‹</button>
   <h1 id="title">陪读</h1>
+  <button id="theme">夜间</button>
   <button id="toLog">记录</button>
   <button id="toSet">设置</button>
 </header>

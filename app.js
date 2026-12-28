@@ -11,6 +11,18 @@ const store = {
 let toastTimer;
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 3000); }
 
+/* ---------- 夜间模式：没点过按钮时跟着手机走 ---------- */
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
+function applyTheme() {
+  const dark = (store.get("theme") || (systemDark.matches ? "dark" : "light")) === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#12161C" : "#F2F4F6";
+  $("theme").textContent = dark ? "日间" : "夜间";
+}
+$("theme").onclick = () => { store.set("theme", document.documentElement.dataset.theme === "dark" ? "light" : "dark"); applyTheme(); };
+systemDark.addEventListener("change", applyTheme);
+applyTheme();
+
 /* ---------- 本机数据库 ---------- */
 let db;
 const req = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });

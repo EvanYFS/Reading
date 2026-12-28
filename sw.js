@@ -1,5 +1,5 @@
 // 先用手机里缓存的页面（打开快、网络不稳也能读），同时在后台更新。
-const CACHE = "peidu-v1";
+const CACHE = "peidu-v2";
 const FILES = ["./", "index.html", "book.js", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
